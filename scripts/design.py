@@ -17,14 +17,15 @@ def svg(w, h, title, content, panel=False, style=''):
 
 
 def header():
-    styles = '@keyframes reveal{from{opacity:0}to{opacity:1}}@keyframes breathe{0%,100%{opacity:.90;filter:drop-shadow(0 0 0 #79b8ff00)}50%{opacity:1;filter:drop-shadow(0 0 5px #79b8ff66)}}.name-glow{animation:breathe 4.8s ease-in-out 2s infinite}'
+    styles = '@keyframes reveal{from{opacity:0}to{opacity:1}}@keyframes breathe{0%,100%{opacity:.78;filter:drop-shadow(0 0 1px #79b8ff22)}50%{opacity:1;filter:drop-shadow(0 0 12px #79b8ffcc) drop-shadow(0 0 3px #79b8ff88)}}.name-glow{animation:breathe 3.8s ease-in-out 2s infinite}'
     spans = ''
     for i, char in enumerate('Shreshth Agrawal'):
         styles += f'.l{i}{{animation:reveal 1ms step-end {250+i*95}ms 1 both}}'
         spans += f'<tspan class="letter l{i}">{escape(char)}</tspan>'
     styles += '@media(prefers-reduced-motion:reduce){.letter{animation:none!important;opacity:1!important}.name-glow{animation:none!important;opacity:1!important;filter:none!important}}'
-    b = f'<g class="name-glow"><text x="480" y="105" text-anchor="middle" xml:space="preserve" fill="{FG}" font-size="76" font-weight="700" letter-spacing="-3.2">{spans}</text></g>'
-    return svg(960, 148, 'Shreshth Agrawal', b, style=styles)
+    b = f'<g class="name-glow"><text x="480" y="133" text-anchor="middle" xml:space="preserve" fill="{FG}" font-size="76" font-weight="700" letter-spacing="-3.2">{spans}</text></g>'
+    b = text(480,40,"Hi there, I'm",22,SECONDARY,400,'text-anchor="middle"') + b
+    return svg(960, 180, 'Hi there, I am Shreshth Agrawal', b, style=styles)
 
 
 def github_card(data):
@@ -34,14 +35,13 @@ def github_card(data):
       '<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
       '<circle cx="6" cy="4" r="2"/><circle cx="6" cy="20" r="2"/><circle cx="18" cy="20" r="2"/><path d="M6 6v12M18 18v-7a5 5 0 0 0-5-5h-1m3-3-3 3 3 3"/>',
       '<path d="M4 3h16v18l-4-3-4 3-4-3-4 3zM4 15h16"/>']
-    values=[data.get('stars'),data.get('calendar',{}).get('totalContributions'),data.get('public_pull_requests'),data.get('contributed_repositories')] if data else [None]*4
+    values=[data.get('stars'),data.get('lifetime_contributions'),data.get('public_pull_requests'),data.get('contributed_repositories')] if data else [None]*4
     labels=['Total Stars Earned:','Total Contributions:','Total PRs (public):','Contributed to (past year):']
     for y,label,value,icon in zip([78,119,160,201],labels,values,icons):
         b += f'<g transform="translate(25 {y-17}) scale(.85)" fill="none" stroke="#f8d847" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{icon}</g>'
         b += text(59,y,label,14,'#a9fef7',600)
         b += text(435,y,f'{value:,}' if value is not None else '—',18,'#a9fef7',700,'text-anchor="end"')
-    b += text(25,229,'Contributions cover the past 12 months.',9,'#9a98aa')
-    return svg(470,244,'GitHub stars, total contributions in the past year, and repositories contributed to',b)
+    return svg(470,244,'GitHub stars, lifetime contributions, and repositories contributed to',b)
 
 
 def leetcode_card(data):

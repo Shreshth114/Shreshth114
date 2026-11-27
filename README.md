@@ -28,8 +28,6 @@
     <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/stats-mobile.svg" />
     <source media="(max-width: 600px)" srcset="./assets/stats-mobile-light.svg" />
     <source media="(prefers-color-scheme: dark)" srcset="./assets/stats.svg" />
-    <img src="./assets/stats-light.svg" width="100%" alt="GitHub contribution activity and LeetCode progress — updated every 6 hours" />
+    <img src="./assets/stats-light.svg" width="100%" alt="GitHub lifetime contributions and LeetCode progress" />
   </picture>
-  <br />
-  <sub>Activity &amp; problem-solving · refreshed every 6 hours</sub>
 </p>

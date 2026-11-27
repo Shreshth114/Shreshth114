@@ -25,7 +25,7 @@ def get_json(url, payload=None):
 
 def refresh_github():
     query = '''query { search(query: "type:pr author:Shreshth114 is:public", type: ISSUE) { issueCount }
-      user(login: "Shreshth114") {
+      user(login: "Shreshth114") { createdAt
       repositories(first: 100, privacy: PUBLIC, ownerAffiliations: OWNER, isFork: false) {
         totalCount pageInfo { hasNextPage } nodes { stargazerCount } }
       contributionsCollection { totalRepositoriesWithContributedCommits totalCommitContributions contributionCalendar { totalContributions weeks {
@@ -40,8 +40,24 @@ def refresh_github():
     repos = u['repositories']
     if repos['pageInfo']['hasNextPage']:
         raise ValueError('Repository pagination required before calculating stars')
+    now = dt.datetime.now(dt.timezone.utc)
+    first_year = int(u['createdAt'][:4])
+    fields = []
+    for year in range(first_year, now.year + 1):
+        end = min(now, dt.datetime(year, 12, 31, 23, 59, 59, tzinfo=dt.timezone.utc))
+        fields.append(f'y{year}: contributionsCollection(from: "{year}-01-01T00:00:00Z", to: "{end.strftime("%Y-%m-%dT%H:%M:%SZ")}") {{ contributionCalendar {{ totalContributions }} }}')
+    history_query = 'query { user(login: "Shreshth114") { ' + ' '.join(fields) + ' } }'
+    result = subprocess.run(['gh', 'api', 'graphql', '-f', 'query='+history_query], check=True,
+                            capture_output=True, text=True, timeout=45,
+                            env={**os.environ, 'GODEBUG': 'http2client=0'})
+    history = json.loads(result.stdout)
+    if history.get('errors'):
+        raise ValueError('Unable to fetch lifetime contribution history')
+    by_year = {key[1:]: value['contributionCalendar']['totalContributions'] for key,value in history['data']['user'].items()}
     return {'updated': dt.datetime.now(dt.timezone.utc).isoformat(),
             'repositories': repos['totalCount'],
+            'lifetime_contributions': sum(by_year.values()),
+            'contributions_by_year': by_year,
             'contributed_repositories': u['contributionsCollection']['totalRepositoriesWithContributedCommits'],
             'commits_last_year': u['contributionsCollection']['totalCommitContributions'],
             'public_pull_requests': response['data']['search']['issueCount'],
