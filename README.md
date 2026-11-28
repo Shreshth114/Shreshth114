@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/header.svg" />
-    <img src="./assets/header-light.svg" width="100%" alt="Shreshth Agrawal" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/header-intro.svg" />
+    <img src="./assets/header-intro-light.svg" width="100%" alt="Shreshth Agrawal" />
   </picture>
 </p>
 

@@ -17,10 +17,10 @@ def svg(w, h, title, content, panel=False, style=''):
 
 
 def header():
-    styles = '@keyframes reveal{from{opacity:0}to{opacity:1}}@keyframes breathe{0%,100%{opacity:.78;filter:drop-shadow(0 0 1px #79b8ff22)}50%{opacity:1;filter:drop-shadow(0 0 12px #79b8ffcc) drop-shadow(0 0 3px #79b8ff88)}}.name-glow{animation:breathe 3.8s ease-in-out 2s infinite}'
+    styles = '@keyframes reveal{from{opacity:0}to{opacity:1}}@keyframes breathe{0%,100%{opacity:.78;filter:drop-shadow(0 0 1px #79b8ff22)}50%{opacity:1;filter:drop-shadow(0 0 12px #79b8ffcc) drop-shadow(0 0 3px #79b8ff88)}}.name-glow{animation:breathe 3.8s ease-in-out 2.6s infinite}'
     spans = ''
     for i, char in enumerate('Shreshth Agrawal'):
-        styles += f'.l{i}{{animation:reveal 1ms step-end {250+i*95}ms 1 both}}'
+        styles += f'.l{i}{{animation:reveal 60ms linear {1000+i*85}ms 1 both}}'
         spans += f'<tspan class="letter l{i}">{escape(char)}</tspan>'
     styles += '@media(prefers-reduced-motion:reduce){.letter{animation:none!important;opacity:1!important}.name-glow{animation:none!important;opacity:1!important;filter:none!important}}'
     b = f'<g class="name-glow"><text x="480" y="133" text-anchor="middle" xml:space="preserve" fill="{FG}" font-size="76" font-weight="700" letter-spacing="-3.2">{spans}</text></g>'
@@ -81,6 +81,6 @@ def light(svg_text):
 
 
 def render(assets, github, leetcode):
-    for name, content in [('header',header()), ('stats',combined(github,leetcode)), ('stats-mobile',combined(github,leetcode,True))]:
+    for name, content in [('header-intro',header()), ('stats',combined(github,leetcode)), ('stats-mobile',combined(github,leetcode,True))]:
         (assets/(name+'.svg')).write_text(content+'\n')
         (assets/(name+'-light.svg')).write_text(light(content)+'\n')
