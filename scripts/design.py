@@ -25,10 +25,10 @@ def header():
         spans += (f'<tspan class="letter" opacity="0">{escape(char)}'
                   f'<animate attributeName="opacity" from="0" to="1" begin="{1+i*.085:.3f}s" '
                   'dur="0.06s" fill="freeze" repeatCount="1"/></tspan>')
-    timing = 'begin="2.6s" dur="3.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines=".42 0 .58 1;.42 0 .58 1"'
+    timing = 'begin="2.6s" dur="3.8s" repeatCount="2" fill="freeze" calcMode="spline" keyTimes="0;0.5;1" keySplines=".42 0 .58 1;.42 0 .58 1"'
     glow = ('<defs><filter id="name-glow" x="-25%" y="-70%" width="150%" height="240%" color-interpolation-filters="sRGB">'
-            '<feGaussianBlur in="SourceAlpha" stdDeviation="0.5" result="blur">'
-            f'<animate attributeName="stdDeviation" values="0.5;8;0.5" {timing}/></feGaussianBlur>'
+            '<feGaussianBlur in="SourceAlpha" stdDeviation="0" result="blur">'
+            f'<animate attributeName="stdDeviation" values="0;8;0" {timing}/></feGaussianBlur>'
             '<feFlood flood-color="#79b8ff"/><feComposite in2="blur" operator="in" result="tinted"/>'
             '<feComponentTransfer in="tinted" result="halo"><feFuncA type="linear" slope="0.65"/></feComponentTransfer>'
             '<feMerge><feMergeNode in="halo"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>')
