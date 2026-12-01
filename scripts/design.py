@@ -17,7 +17,7 @@ def svg(w, h, title, content, panel=False, style=''):
 
 
 def header():
-    styles = '@keyframes reveal{from{opacity:0}to{opacity:1}}@keyframes breathe{0%,100%{opacity:.78;filter:drop-shadow(0 0 1px #79b8ff22)}50%{opacity:1;filter:drop-shadow(0 0 12px #79b8ffcc) drop-shadow(0 0 3px #79b8ff88)}}.name-glow{animation:breathe 3.8s ease-in-out 2.6s infinite}'
+    styles = '@keyframes reveal{from{opacity:0}to{opacity:1}}@keyframes breathe{0%,100%{opacity:.88;filter:drop-shadow(0 0 0px #79b8ff00)}50%{opacity:1;filter:drop-shadow(0 0 5px #79b8ff66)}}.name-glow{animation:breathe 3.8s ease-in-out 2.6s infinite}'
     spans = ''
     for i, char in enumerate('Shreshth Agrawal'):
         styles += f'.l{i}{{animation:reveal 60ms linear {1000+i*85}ms 1 both}}'
@@ -81,6 +81,6 @@ def light(svg_text):
 
 
 def render(assets, github, leetcode):
-    for name, content in [('header-intro',header()), ('stats',combined(github,leetcode)), ('stats-mobile',combined(github,leetcode,True))]:
+    for name, content in [('header-soft-intro',header()), ('stats',combined(github,leetcode)), ('stats-mobile',combined(github,leetcode,True))]:
         (assets/(name+'.svg')).write_text(content+'\n')
         (assets/(name+'-light.svg')).write_text(light(content)+'\n')
