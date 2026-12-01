@@ -17,13 +17,22 @@ def svg(w, h, title, content, panel=False, style=''):
 
 
 def header():
-    styles = '@keyframes reveal{from{opacity:0}to{opacity:1}}@keyframes breathe{0%,100%{opacity:.88;filter:drop-shadow(0 0 0px #79b8ff00)}50%{opacity:1;filter:drop-shadow(0 0 5px #79b8ff66)}}.name-glow{animation:breathe 3.8s ease-in-out 2.6s infinite}'
+    # Native SVG timing resets with the image animation timeline on a new load.
+    # Reveal once, freeze every glyph, then animate only the glow.
+    styles = '@media(prefers-reduced-motion:reduce){.letter{opacity:1!important}.name-glow{opacity:1!important;filter:none!important}}'
     spans = ''
     for i, char in enumerate('Shreshth Agrawal'):
-        styles += f'.l{i}{{animation:reveal 60ms linear {1000+i*85}ms 1 both}}'
-        spans += f'<tspan class="letter l{i}">{escape(char)}</tspan>'
-    styles += '@media(prefers-reduced-motion:reduce){.letter{animation:none!important;opacity:1!important}.name-glow{animation:none!important;opacity:1!important;filter:none!important}}'
-    b = f'<g class="name-glow"><text x="480" y="133" text-anchor="middle" xml:space="preserve" fill="{FG}" font-size="76" font-weight="700" letter-spacing="-3.2">{spans}</text></g>'
+        spans += (f'<tspan class="letter" opacity="0">{escape(char)}'
+                  f'<animate attributeName="opacity" from="0" to="1" begin="{1+i*.085:.3f}s" '
+                  'dur="0.06s" fill="freeze" repeatCount="1"/></tspan>')
+    timing = 'begin="2.6s" dur="3.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines=".42 0 .58 1;.42 0 .58 1"'
+    glow = ('<defs><filter id="name-glow" x="-25%" y="-70%" width="150%" height="240%" color-interpolation-filters="sRGB">'
+            '<feGaussianBlur in="SourceAlpha" stdDeviation="0.5" result="blur">'
+            f'<animate attributeName="stdDeviation" values="0.5;8;0.5" {timing}/></feGaussianBlur>'
+            '<feFlood flood-color="#79b8ff"/><feComposite in2="blur" operator="in" result="tinted"/>'
+            '<feComponentTransfer in="tinted" result="halo"><feFuncA type="linear" slope="0.65"/></feComponentTransfer>'
+            '<feMerge><feMergeNode in="halo"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>')
+    b = glow + f'<g class="name-glow" filter="url(#name-glow)"><animate attributeName="opacity" values="0.86;1;0.86" {timing}/><text x="480" y="133" text-anchor="middle" xml:space="preserve" fill="{FG}" font-size="76" font-weight="700" letter-spacing="-3.2">{spans}</text></g>'
     b = text(480,40,"Hi there, I'm",22,SECONDARY,400,'text-anchor="middle"') + b
     return svg(960, 180, 'Hi there, I am Shreshth Agrawal', b, style=styles)
 
@@ -81,6 +90,6 @@ def light(svg_text):
 
 
 def render(assets, github, leetcode):
-    for name, content in [('header-soft-intro',header()), ('stats',combined(github,leetcode)), ('stats-mobile',combined(github,leetcode,True))]:
+    for name, content in [('header-native-intro',header()), ('stats',combined(github,leetcode)), ('stats-mobile',combined(github,leetcode,True))]:
         (assets/(name+'.svg')).write_text(content+'\n')
         (assets/(name+'-light.svg')).write_text(light(content)+'\n')
