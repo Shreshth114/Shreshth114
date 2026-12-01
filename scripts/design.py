@@ -32,7 +32,7 @@ def header():
             '<feFlood flood-color="#79b8ff"/><feComposite in2="blur" operator="in" result="tinted"/>'
             '<feComponentTransfer in="tinted" result="halo"><feFuncA type="linear" slope="0.65"/></feComponentTransfer>'
             '<feMerge><feMergeNode in="halo"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>')
-    b = glow + f'<g class="name-glow" filter="url(#name-glow)"><animate attributeName="opacity" values="0.86;1;0.86" {timing}/><text x="480" y="133" text-anchor="middle" xml:space="preserve" fill="{FG}" font-size="76" font-weight="700" letter-spacing="-3.2">{spans}</text></g>'
+    b = glow + f'<g class="name-glow" filter="url(#name-glow)"><set attributeName="filter" to="none" begin="10.2s" fill="freeze"/><set attributeName="opacity" to="1" begin="10.2s" fill="freeze"/><animate attributeName="opacity" values="0.86;1;0.86" {timing}/><text x="480" y="133" text-anchor="middle" xml:space="preserve" fill="{FG}" font-size="76" font-weight="700" letter-spacing="-3.2">{spans}</text></g>'
     b = text(480,40,"Hi there, I'm",22,SECONDARY,400,'text-anchor="middle"') + b
     return svg(960, 180, 'Hi there, I am Shreshth Agrawal', b, style=styles)
 
@@ -90,6 +90,6 @@ def light(svg_text):
 
 
 def render(assets, github, leetcode):
-    for name, content in [('header-native-intro',header()), ('stats',combined(github,leetcode)), ('stats-mobile',combined(github,leetcode,True))]:
+    for name, content in [('header-two-pulses',header()), ('stats',combined(github,leetcode)), ('stats-mobile',combined(github,leetcode,True))]:
         (assets/(name+'.svg')).write_text(content+'\n')
         (assets/(name+'-light.svg')).write_text(light(content)+'\n')
