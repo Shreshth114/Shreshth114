@@ -16,7 +16,7 @@
 <p>Developing full-stack applications with the MERN stack and exploring AI/ML, with a strong foundation in data structures and algorithms.</p>
 <ul>
   <li>🎓 <strong>B.E. Information Science &amp; Engineering</strong> student at Ramaiah Institute of Technology, Bengaluru.</li>
-  <li>📊 <strong>Academic Excellence:</strong> CGPA 9.61.</li>
+  <li>📊 <strong>CGPA:</strong> 9.61</li>
   <li>💼 <strong>Nokia Intern:</strong> working on 5G/6G network security and digital twins.</li>
 </ul>
 <h2>🛠️ Tech Stack &amp; Skills</h2>
