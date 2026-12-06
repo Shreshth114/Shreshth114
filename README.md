@@ -13,6 +13,7 @@
 </p>
 
 <h2>🚀 About Me</h2>
+<p>Developing full-stack applications with the MERN stack and exploring AI/ML, with a strong foundation in data structures and algorithms.</p>
 <ul>
   <li>🎓 <strong>B.E. Information Science &amp; Engineering</strong> student at Ramaiah Institute of Technology, Bengaluru.</li>
   <li>📊 <strong>Academic Excellence:</strong> CGPA 9.61.</li>
