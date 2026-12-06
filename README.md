@@ -8,6 +8,7 @@
 <p align="center">
   <a href="https://www.linkedin.com/in/shreshth-agrawal-115678248/"><img src="https://img.shields.io/badge/LINKEDIN-0A66C2?style=for-the-badge" height="26" alt="LinkedIn" /></a>
   <a href="https://leetcode.com/u/7SjePAVcHI/"><img src="https://img.shields.io/badge/LEETCODE-171c24?style=for-the-badge&amp;logo=leetcode&amp;logoColor=E5B567" height="26" alt="LeetCode" /></a>
+  <a href="mailto:shreshth6002a@gmail.com"><img src="https://img.shields.io/badge/EMAIL-333A45?style=for-the-badge&amp;logo=gmail&amp;logoColor=white" height="26" alt="Email Shreshth at shreshth6002a@gmail.com" /></a>
   <img src="https://komarev.com/ghpvc/?username=Shreshth114&amp;label=PROFILE+VIEWS&amp;color=526d98&amp;style=for-the-badge" height="26" alt="Profile views" />
 </p>
 
