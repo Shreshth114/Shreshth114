@@ -25,14 +25,14 @@ def header():
         spans += (f'<tspan class="letter" opacity="0">{escape(char)}'
                   f'<animate attributeName="opacity" from="0" to="1" begin="{1+i*.085:.3f}s" '
                   'dur="0.06s" fill="freeze" repeatCount="1"/></tspan>')
-    timing = 'begin="2.6s" dur="3.8s" repeatCount="2" fill="freeze" calcMode="spline" keyTimes="0;0.5;1" keySplines=".42 0 .58 1;.42 0 .58 1"'
+    timing = 'begin="2.6s" dur="3.8s" repeatCount="1" fill="freeze" calcMode="spline" keyTimes="0;0.5;1" keySplines=".42 0 .58 1;.42 0 .58 1"'
     glow = ('<defs><filter id="name-glow" x="-25%" y="-70%" width="150%" height="240%" color-interpolation-filters="sRGB">'
             '<feGaussianBlur in="SourceAlpha" stdDeviation="0" result="blur">'
             f'<animate attributeName="stdDeviation" values="0;8;0" {timing}/></feGaussianBlur>'
             '<feFlood flood-color="#79b8ff"/><feComposite in2="blur" operator="in" result="tinted"/>'
             '<feComponentTransfer in="tinted" result="halo"><feFuncA type="linear" slope="0.65"/></feComponentTransfer>'
             '<feMerge><feMergeNode in="halo"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>')
-    b = glow + f'<g class="name-glow" filter="url(#name-glow)"><set attributeName="filter" to="none" begin="10.2s" fill="freeze"/><set attributeName="opacity" to="1" begin="10.2s" fill="freeze"/><animate attributeName="opacity" values="0.86;1;0.86" {timing}/><text x="480" y="133" text-anchor="middle" xml:space="preserve" fill="{FG}" font-size="76" font-weight="700" letter-spacing="-3.2">{spans}</text></g>'
+    b = glow + f'<g class="name-glow" filter="url(#name-glow)"><set attributeName="filter" to="none" begin="6.4s" fill="freeze"/><set attributeName="opacity" to="1" begin="6.4s" fill="freeze"/><animate attributeName="opacity" values="0.86;1;0.86" {timing}/><text x="480" y="133" text-anchor="middle" xml:space="preserve" fill="{FG}" font-size="76" font-weight="700" letter-spacing="-3.2">{spans}</text></g>'
     b = text(480,40,"Hi there, I'm",22,SECONDARY,400,'text-anchor="middle"') + b
     return svg(960, 180, 'Hi there, I am Shreshth Agrawal', b, style=styles)
 
@@ -90,6 +90,6 @@ def light(svg_text):
 
 
 def render(assets, github, leetcode):
-    for name, content in [('header-two-pulses',header()), ('stats',combined(github,leetcode)), ('stats-mobile',combined(github,leetcode,True))]:
+    for name, content in [('header-one-pulse',header()), ('stats',combined(github,leetcode)), ('stats-mobile',combined(github,leetcode,True))]:
         (assets/(name+'.svg')).write_text(content+'\n')
         (assets/(name+'-light.svg')).write_text(light(content)+'\n')
